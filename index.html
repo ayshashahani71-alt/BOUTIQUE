@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aurelia Couture Boutique | Luxury Bridal & Designer Fashion Since 2018</title>
+<meta name="description" content="Aurelia Couture - India's premier luxury fashion boutique specializing in bridal sarees, designer collections, Kanchipuram silk, Banarasi weaves, and bespoke couture since 2018.">
+<meta name="keywords" content="luxury sarees, bridal sarees, Kanchipuram sarees, Banarasi sarees, designer lehenga, bridal gown, Indian fashion, luxury boutique, wedding collection">
+<meta property="og:title" content="Aurelia Couture Boutique | Luxury Fashion">
+<meta property="og:description" content="Where Elegance Meets Artistry. Premium bridal sarees, designer collections & bespoke fashion.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Josefin+Sans:wght@100;200;300;400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<link rel="stylesheet" href="aurelia.css">
+</head>
+<body>
+<!-- CURSOR -->
+<div class="cur-ring" id="curRing"></div>
+<div class="cur-dot" id="curDot"></div>
+<div class="cur-glow" id="curGlow"></div>
+
+<!-- LOADER -->
+<div id="loader">
+<canvas id="loaderCanvas"></canvas>
+<div class="loader-center">
+<div class="loader-diamond" id="loaderDiamond">
+<svg viewBox="0 0 80 80" width="80" height="80"><polygon points="40,5 75,40 40,75 5,40" fill="none" stroke="rgba(212,175,55,0.4)" stroke-width="0.5"/><polygon points="40,15 65,40 40,65 15,40" fill="none" stroke="rgba(212,175,55,0.2)" stroke-width="0.5"/></svg>
+</div>
+<div class="loader-brand" id="loaderBrand">
+<span class="lb-letter" style="--i:0">A</span><span class="lb-letter" style="--i:1">U</span><span class="lb-letter" style="--i:2">R</span><span class="lb-letter" style="--i:3">E</span><span class="lb-letter" style="--i:4">L</span><span class="lb-letter" style="--i:5">I</span><span class="lb-letter" style="--i:6">A</span><span class="lb-spacer"></span><span class="lb-letter" style="--i:7">C</span><span class="lb-letter" style="--i:8">O</span><span class="lb-letter" style="--i:9">U</span><span class="lb-letter" style="--i:10">T</span><span class="lb-letter" style="--i:11">U</span><span class="lb-letter" style="--i:12">R</span><span class="lb-letter" style="--i:13">E</span>
+</div>
+<div class="loader-tagline" id="loaderTag">&#8212; Luxury Fashion House &#8212;</div>
+<div class="loader-bar-track"><div class="loader-bar" id="loaderBar"></div></div>
+</div>
+</div>
+
+<!-- SILK REVEAL -->
+<div id="silkReveal">
+<div class="silk-panel silk-l"></div>
+<div class="silk-panel silk-r"></div>
+<div class="silk-gold-line"></div>
+</div>
+
+<!-- PAGE TRANSITION -->
+<div id="pageTrans">
+<div class="pt-bg"></div>
+<div class="pt-label" id="ptLabel"></div>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+<div class="nav-inner">
+<a href="#" class="nav-logo" onclick="goTo('home');return false;">
+<span class="nav-logo-text">AURELIA</span>
+<span class="nav-logo-sub">COUTURE</span>
+</a>
+<ul class="nav-menu" id="navMenu">
+<li><a href="#" data-p="home" class="active" onclick="goTo('home');return false;">Home</a></li>
+<li><a href="#" data-p="collections" onclick="goTo('collections');return false;">Collections</a></li>
+<li><a href="#" data-p="bridal" onclick="goTo('bridal');return false;">Bridal</a></li>
+<li><a href="#" data-p="tryon" onclick="goTo('tryon');return false;">AI Try-On</a></li>
+<li><a href="#" data-p="gallery" onclick="goTo('gallery');return false;">Gallery</a></li>
+<li><a href="#" data-p="about" onclick="goTo('about');return false;">About</a></li>
+<li><a href="#" data-p="contact" onclick="goTo('contact');return false;">Contact</a></li>
+</ul>
+<button class="nav-burger" id="navBurger" onclick="toggleNav()"><span></span><span></span><span></span></button>
+</div>
+</nav>
+
+<!-- QUICK VIEW -->
+<div id="qvModal" class="modal-overlay">
+<div class="qv-wrap">
+<button class="modal-close" onclick="closeQV()">&#10005;</button>
+<div class="qv-img"><span>&#10022;</span></div>
+<div class="qv-body">
+<h3 id="qvName"></h3>
+<p class="qv-price" id="qvPrice"></p>
+<p class="qv-desc" id="qvDesc"></p>
+<div class="qv-actions">
+<a id="qvWA" href="#" target="_blank" class="btn btn-gold">WhatsApp Inquiry</a>
+<button class="btn btn-outline" onclick="closeQV()">Continue Browsing</button>
+</div>
+</div>
+</div>
+</div>
+
+<!-- LIGHTBOX -->
+<div id="lightbox" class="modal-overlay">
+<button class="modal-close" onclick="closeLB()">&#10005;</button>
+<div class="lb-inner" id="lbInner"></div>
+</div>
+
+<!-- PAGE: HOME -->
+<div class="page active" id="pg-home">
+<section class="hero">
+<canvas id="heroCanvas"></canvas>
+<div class="hero-vignette"></div>
+<div class="hero-content">
+<p class="hero-over anim-up">Est. 2018 &middot; Chennai, India</p>
+<h1 class="hero-h1 anim-up"><span class="gold-text">Aurelia</span> Couture</h1>
+<p class="hero-script anim-up">Where Elegance Meets Artistry</p>
+<p class="hero-sub anim-up">Discover exquisite bridal sarees, bespoke designer collections,<br>and the art of timeless Indian luxury fashion.</p>
+<div class="hero-btns anim-up">
+<a href="#" class="btn btn-gold" onclick="goTo('collections');return false;">Explore Collections</a>
+<a href="#" class="btn btn-outline" onclick="goTo('bridal');return false;">Bridal Couture</a>
+</div>
+<div class="hero-scroll anim-up"><div class="scroll-line"></div><span>Scroll to Explore</span></div>
+</div>
+</section>
+
+<section class="sec welcome-sec">
+<div class="container">
+<div class="split-grid">
+<div class="welcome-img reveal-el"><div class="img-frame"><div class="img-placeholder"><span>&#10022;</span></div></div><div class="img-accent"></div></div>
+<div class="welcome-text reveal-el">
+<span class="overline">The Aurelia Experience</span>
+<h2 class="sec-heading">A Legacy of <span class="gold-text">Luxury</span></h2>
+<div class="heading-rule"></div>
+<p>Aurelia Couture was born from a deep reverence for India's magnificent textile heritage. Since 2018, our boutique has been a sanctuary for women who appreciate garments that transcend fashion &#8212; pieces that carry the weight of tradition and the lightness of modern elegance.</p>
+<p>We specialize in luxury bridal sarees, designer collections, festive wear, wedding ensembles, premium ethnic fashion, custom tailoring, and personal styling &#8212; each crafted with meticulous devotion to artistry.</p>
+<a href="#" class="btn btn-outline" onclick="goTo('about');return false;">Discover Our Story</a>
+</div>
+</div>
+</div>
+</section>
+
+<section class="sec dark-sec">
+<div class="container">
+<div class="sec-header reveal-el">
+<span class="overline">The Aurelia Difference</span>
+<h2 class="sec-heading">Why Choose <span class="gold-text">Us</span></h2>
+<div class="heading-rule"></div>
+<p class="sec-sub">Eight pillars of excellence that define every Aurelia Couture experience.</p>
+</div>
+<div class="pillars-grid">
+<div class="pillar reveal-el"><div class="pillar-icon">&#9670;</div><h4>Premium Quality</h4><p>Hand-selected fabrics from India's finest mills. Every thread chosen for unparalleled texture, drape, and luminance.</p></div>
+<div class="pillar reveal-el"><div class="pillar-icon">&#9819;</div><h4>Bridal Specialists</h4><p>Master artisans devoted to bridal couture. Heirloom-quality ensembles for the most important day of your life.</p></div>
+<div class="pillar reveal-el"><div class="pillar-icon">&#10022;</div><h4>Exclusive Collections</h4><p>Limited-edition pieces you won't find elsewhere. Each collection is individually numbered and certified.</p></div>
+<div class="pillar reveal-el"><div class="pillar-icon">&#9733;</div><h4>Designer Fashion</h4><p>Collaborations with India's most visionary designers, merging ancestral craft with contemporary imagination.</p></div>
+<div class="pillar reveal-el"><div class="pillar-icon">&#9672;</div><h4>AI Virtual Try-On</h4><p>See any garment on yourself before purchasing with our AI-powered virtual dressing room technology.</p></div>
+<div class="pillar reveal-el"><div class="pillar-icon">&#10047;</div><h4>Personal Styling</h4><p>One-on-one consultations with dedicated stylists who curate looks tailored to your unique persona.</p></div>
+<div class="pillar reveal-el"><div class="pillar-icon">&#9986;</div><h4>Custom Tailoring</h4><p>Bespoke construction to your exact measurements. Every stitch placed for a perfect, flattering silhouette.</p></div>
+<div class="pillar reveal-el"><div class="pillar-icon">&#9992;</div><h4>Worldwide Shipping</h4><p>Luxury delivered globally in signature packaging. Your garment arrives in pristine, gift-ready condition.</p></div>
+</div>
+</div>
+</section>
+
+<section class="sec">
+<div class="container">
+<div class="sec-header reveal-el">
+<span class="overline">Curated For You</span>
+<h2 class="sec-heading">Featured <span class="gold-text">Collections</span></h2>
+<div class="heading-rule"></div>
+</div>
+<div class="feat-grid">
+<div class="feat-card reveal-el" onclick="goTo('bridal')"><div class="feat-img"><span>&#9819;</span></div><div class="feat-overlay"><h3>Bridal Couture</h3><p>14 Exclusive Masterpieces</p><span class="feat-arrow">&rarr;</span></div></div>
+<div class="feat-card reveal-el" onclick="goTo('collections')"><div class="feat-img"><span>&#10022;</span></div><div class="feat-overlay"><h3>Designer Sarees</h3><p>20 Signature Designs</p><span class="feat-arrow">&rarr;</span></div></div>
+<div class="feat-card reveal-el" onclick="goTo('collections')"><div class="feat-img feat-img-warm"><span>&#9670;</span></div><div class="feat-overlay"><h3>Festive Luxe</h3><p>New Season Arrivals</p><span class="feat-arrow">&rarr;</span></div></div>
+</div>
+</div>
+</section>
+
+<section class="sec dark-sec">
+<div class="container">
+<div class="sec-header reveal-el">
+<span class="overline">Voices of Elegance</span>
+<h2 class="sec-heading">Client <span class="gold-text">Testimonials</span></h2>
+<div class="heading-rule"></div>
+</div>
+<div class="testi-track" id="testiTrack">
+<div class="testi-card reveal-el"><div class="testi-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="testi-text">"Aurelia Couture made my wedding day absolutely magical. The bridal saree was beyond anything I had imagined &#8212; the craftsmanship, the fabric, every single detail was flawless."</p><strong>Priya Sharma</strong><span>Bride, Mumbai</span></div>
+<div class="testi-card reveal-el"><div class="testi-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="testi-text">"The AI virtual try-on is revolutionary. I could see exactly how the Kanchipuram saree would drape on me before ordering from London. The final product was even more stunning."</p><strong>Ananya Reddy</strong><span>Fashion Connoisseur, Hyderabad</span></div>
+<div class="testi-card reveal-el"><div class="testi-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="testi-text">"Their personal styling service transformed my wardrobe entirely. The designers understood my aesthetic perfectly and curated pieces I cherish deeply."</p><strong>Meera Iyer</strong><span>Entrepreneur, Bangalore</span></div>
+<div class="testi-card reveal-el"><div class="testi-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="testi-text">"I ordered a Banarasi saree for my daughter's reception. The zari work was museum-quality. Aurelia's worldwide shipping delivered it to Toronto perfectly packaged."</p><strong>Lakshmi Venkatesh</strong><span>Mother of the Bride, Toronto</span></div>
+<div class="testi-card reveal-el"><div class="testi-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="testi-text">"Every piece from Aurelia is wearable art. I've been a patron for four years &#8212; the quality, the service, the entire experience is unmatched in Indian fashion."</p><strong>Deepa Krishnan</strong><span>Art Collector, Chennai</span></div>
+</div>
+</div>
+</section>
+
+<section class="sec stats-sec">
+<div class="container">
+<div class="stats-row">
+<div class="stat reveal-el"><h3><span class="ctr" data-t="10000">0</span>+</h3><p>Happy Customers</p></div>
+<div class="stat-divider"></div>
+<div class="stat reveal-el"><h3><span class="ctr" data-t="5000">0</span>+</h3><p>Bridal Orders</p></div>
+<div class="stat-divider"></div>
+<div class="stat reveal-el"><h3><span class="ctr" data-t="150">0</span>+</h3><p>New Designs Monthly</p></div>
+<div class="stat-divider"></div>
+<div class="stat reveal-el"><h3><span class="ctr" data-t="50">0</span>+</h3><p>Countries Served</p></div>
+</div>
+</div>
+</section>
+</div>
+
+<!-- PAGE: COLLECTIONS -->
+<div class="page" id="pg-collections">
+<div class="page-hero collections-hero"><div class="page-hero-bg"></div><div class="page-hero-content"><span class="overline">Exquisite Craftsmanship</span><h1 class="page-hero-title">Women's <span class="gold-text">Collection</span></h1><p>Each piece is a testament to India's textile heritage, reimagined for the modern woman.</p></div></div>
+<section class="sec"><div class="container">
+<div class="filter-bar reveal-el" id="collFilters">
+<button class="fbtn active" onclick="filterColl('all',this)">All</button>
+<button class="fbtn" onclick="filterColl('saree',this)">Sarees</button>
+<button class="fbtn" onclick="filterColl('silk',this)">Silk</button>
+<button class="fbtn" onclick="filterColl('designer',this)">Designer</button>
+<button class="fbtn" onclick="filterColl('party',this)">Party Wear</button>
+<button class="fbtn" onclick="filterColl('lehenga',this)">Lehenga</button>
+<button class="fbtn" onclick="filterColl('gown',this)">Gowns</button>
+</div>
+<div class="prod-grid" id="prodGrid"></div>
+</div></section>
+</div>
+
+<!-- PAGE: BRIDAL -->
+<div class="page" id="pg-bridal">
+<div class="page-hero bridal-hero-pg"><div class="page-hero-bg bridal-bg"></div><div class="page-hero-content"><span class="overline">The Ultimate Bridal Experience</span><h1 class="page-hero-title"><span class="gold-text">Bridal</span> Couture</h1><p class="script-text">Where Dreams Become Heirlooms</p></div></div>
+<section class="sec"><div class="container">
+<div class="prod-grid" id="bridalGrid"></div>
+<div style="text-align:center;margin-top:3rem;" class="reveal-el">
+<a href="https://wa.me/919876543210?text=Hi%2C%20I%20would%20like%20to%20book%20a%20bridal%20consultation." target="_blank" class="btn btn-gold">Book Bridal Consultation</a>
+</div>
+</div></section>
+</div>
+
+<!-- PAGE: AI TRY-ON -->
+<div class="page" id="pg-tryon">
+<div class="page-hero tryon-hero-pg"><div class="page-hero-bg tryon-bg"></div><div class="page-hero-content"><span class="overline">Fashion Technology</span><h1 class="page-hero-title">AI Virtual <span class="gold-text">Try-On</span></h1><p>Experience the future of fashion with our AI-powered virtual dressing room.</p></div></div>
+<section class="sec"><div class="container">
+<div class="tryon-layout reveal-el">
+<div class="tryon-viewport">
+<div class="tryon-holo"></div>
+<div class="tryon-scanlines"></div>
+<div class="tryon-placeholder" id="tryonPH">
+<div class="tryon-cam-icon">
+<svg viewBox="0 0 64 64" width="64" height="64" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="8" y="16" width="48" height="36" rx="4"/><circle cx="32" cy="34" r="10"/><circle cx="32" cy="34" r="5"/><rect x="24" y="12" width="16" height="6" rx="2"/></svg>
+</div>
+<p>Activate Camera or Upload Photo</p>
+<div class="tryon-start-btns">
+<button class="btn btn-gold" onclick="startCam()">Open Camera</button>
+<button class="btn btn-outline" onclick="document.getElementById('tryUpload').click()">Upload Photo</button>
+<input type="file" id="tryUpload" accept="image/*" style="display:none" onchange="uploadTryon(event)">
+</div>
+</div>
+<video id="tryVid" autoplay playsinline></video>
+<img id="tryImg" alt="preview">
+<div class="tryon-corner tl"></div><div class="tryon-corner tr"></div><div class="tryon-corner bl"></div><div class="tryon-corner br"></div>
+</div>
+<div class="tryon-sidebar">
+<div class="tryon-panel glass-panel"><h4>AI Body Analysis</h4><div id="bodyInfo"><p class="muted">Activate camera or upload a photo. Our AI will detect body shape, estimate height, and suggest optimal measurements.</p></div></div>
+<div class="tryon-panel glass-panel"><h4>View Mode</h4><div class="btn-row"><button class="tbtn active">Front</button><button class="tbtn">Side</button><button class="tbtn">Full</button><button class="tbtn">Zoom</button></div></div>
+<div class="tryon-panel glass-panel"><h4>Select Dress</h4><div class="tryon-dress-grid" id="tryDressGrid"></div></div>
+<div class="tryon-panel glass-panel"><h4>Actions</h4><div class="btn-row"><button class="tbtn">Save Look</button><button class="tbtn">Download</button><button class="tbtn wa-btn">Share WhatsApp</button></div></div>
+<div class="tryon-panel glass-panel"><h4>AI Style Recommendations</h4><div id="styleRecs"><p class="muted">Select a dress to receive personalized styling suggestions based on your body analysis.</p></div></div>
+</div>
+</div>
+</div></section>
+</div>
+
+<!-- PAGE: GALLERY -->
+<div class="page" id="pg-gallery">
+<div class="page-hero"><div class="page-hero-bg"></div><div class="page-hero-content"><span class="overline">Visual Journey</span><h1 class="page-hero-title">The <span class="gold-text">Gallery</span></h1><p>A curated visual experience through the world of Aurelia Couture.</p></div></div>
+<section class="sec"><div class="container">
+<div class="filter-bar reveal-el" id="galFilters">
+<button class="fbtn active" onclick="filterGal('all',this)">All</button>
+<button class="fbtn" onclick="filterGal('interior',this)">Boutique Interior</button>
+<button class="fbtn" onclick="filterGal('bridal',this)">Bridal</button>
+<button class="fbtn" onclick="filterGal('designer',this)">Designer</button>
+<button class="fbtn" onclick="filterGal('events',this)">Fashion Events</button>
+<button class="fbtn" onclick="filterGal('arrivals',this)">New Arrivals</button>
+</div>
+<div class="masonry" id="masonry"></div>
+</div></section>
+</div>
+
+<!-- PAGE: ABOUT -->
+<div class="page" id="pg-about">
+<div class="page-hero"><div class="page-hero-bg about-bg"></div><div class="page-hero-content"><span class="overline">Our Heritage</span><h1 class="page-hero-title">The <span class="gold-text">Aurelia</span> Story</h1><p>A journey of passion, craftsmanship, and unwavering devotion to beauty.</p></div></div>
+<section class="sec"><div class="container">
+<div class="split-grid reverse">
+<div class="welcome-text reveal-el">
+<span class="overline">The Beginning</span>
+<h2 class="sec-heading">Founded on <span class="gold-text">Passion</span></h2>
+<div class="heading-rule"></div>
+<p>In 2018, Aadhira Menon opened a small atelier in Chennai's historic textile quarter with a singular vision: to create garments that honour India's magnificent weaving traditions while speaking the language of contemporary luxury.</p>
+<p>What began as a curated collection of handloom sarees from master weavers has evolved into one of India's most revered luxury fashion destinations &#8212; a place where heritage is preserved, artisans are celebrated, and every client becomes part of the Aurelia family.</p>
+<p>Today, Aurelia Couture serves discerning women across 50+ countries, offering bridal couture, designer collections, AI-powered styling, and an uncompromising standard of excellence in every stitch.</p>
+</div>
+<div class="welcome-img reveal-el"><div class="img-frame"><div class="img-placeholder"><span>&#10022;</span></div></div><div class="img-accent"></div></div>
+</div>
+</div></section>
+<section class="sec dark-sec"><div class="container">
+<div class="about-values-grid">
+<div class="av-card reveal-el"><h4>Our Mission</h4><p>To make every woman feel extraordinary by offering garments that are not merely worn but experienced &#8212; fusing ancestral craftsmanship with visionary design for a new era of Indian luxury.</p></div>
+<div class="av-card reveal-el"><h4>Our Vision</h4><p>To become the world's most revered Indian luxury fashion house, setting global standards for bridal couture, textile innovation, and sustainable luxury that empowers artisan communities.</p></div>
+<div class="av-card reveal-el"><h4>Craftsmanship</h4><p>Every Aurelia piece passes through the hands of master weavers and embroiderers. From hand-woven 24-karat zari to intricate temple borders, we preserve techniques that are centuries old.</p></div>
+</div>
+</div></section>
+<section class="sec"><div class="container">
+<div class="sec-header reveal-el"><span class="overline">Milestones</span><h2 class="sec-heading">Our <span class="gold-text">Journey</span></h2><div class="heading-rule"></div></div>
+<div class="timeline">
+<div class="tl-line"></div>
+<div class="tl-item reveal-el"><div class="tl-dot"></div><div class="tl-content"><span class="tl-year">2018</span><h4>Boutique Founded</h4><p>Aadhira Menon opens the first Aurelia Couture atelier in Chennai, curating handloom sarees from master weavers across South India.</p></div></div>
+<div class="tl-item reveal-el"><div class="tl-dot"></div><div class="tl-content"><span class="tl-year">2020</span><h4>Bridal Expansion</h4><p>Launch of the signature Bridal Couture line &#8212; bespoke wedding sarees and lehengas with 24-karat gold zari by master artisans.</p></div></div>
+<div class="tl-item reveal-el"><div class="tl-dot"></div><div class="tl-content"><span class="tl-year">2022</span><h4>Designer Collections</h4><p>Exclusive collaborations with India's top fashion designers, introducing limited-edition collections redefining contemporary luxury.</p></div></div>
+<div class="tl-item reveal-el"><div class="tl-dot"></div><div class="tl-content"><span class="tl-year">2024</span><h4>AI Fashion Technology</h4><p>Pioneering the AI Virtual Try-On experience, enabling clients worldwide to visualize garments before purchase.</p></div></div>
+<div class="tl-item reveal-el"><div class="tl-dot"></div><div class="tl-content"><span class="tl-year">2026</span><h4>Luxury Fashion Brand</h4><p>International recognition as a luxury brand, serving discerning clients across 50+ countries with unwavering excellence.</p></div></div>
+</div>
+</div></section>
+</div>
+
+<!-- PAGE: CONTACT -->
+<div class="page" id="pg-contact">
+<div class="page-hero"><div class="page-hero-bg"></div><div class="page-hero-content"><span class="overline">We'd Love To Hear From You</span><h1 class="page-hero-title">Contact <span class="gold-text">Us</span></h1><p>Reach out for inquiries, appointments, or personal styling consultations.</p></div></div>
+<section class="sec"><div class="container">
+<div class="contact-layout">
+<div class="contact-left">
+<div class="contact-cards reveal-el">
+<a href="https://instagram.com/aureliacouture" target="_blank" class="c-card"><span class="c-icon">&#128248;</span><h5>Instagram</h5><p>@aureliacouture</p></a>
+<a href="https://wa.me/919876543210" target="_blank" class="c-card"><span class="c-icon">&#128172;</span><h5>WhatsApp</h5><p>+91 98765 43210</p></a>
+<a href="tel:+919876543210" class="c-card"><span class="c-icon">&#128222;</span><h5>Phone</h5><p>+91 98765 43210</p></a>
+<a href="/cdn-cgi/l/email-protection#d5bdb0b9b9ba95b4a0a7b0b9bcb4b6baa0a1a0a7b0fbb6bab8" class="c-card"><span class="c-icon">&#9993;</span><h5>Email</h5><p><span class="__cf_email__" data-cfemail="7e161b1212113e1f0b0c1b12171f1d110b0a0b0c1b501d1113">[email&#160;protected]</span></p></a>
+</div>
+<div class="c-card c-card-wide reveal-el"><span class="c-icon">&#128205;</span><h5>Visit Our Boutique</h5><p>42 Silk Heritage Lane, Nungambakkam, Chennai, Tamil Nadu 600034, India</p></div>
+<div class="c-hours reveal-el"><h4>Business Hours</h4>
+<div class="hr-row"><span>Monday &#8211; Friday</span><span>10:00 AM &#8211; 8:00 PM</span></div>
+<div class="hr-row"><span>Saturday</span><span>10:00 AM &#8211; 9:00 PM</span></div>
+<div class="hr-row"><span>Sunday</span><span>11:00 AM &#8211; 6:00 PM</span></div>
+<div class="hr-row"><span>Public Holidays</span><span>By Appointment</span></div>
+</div>
+<div class="c-map reveal-el"><div class="map-placeholder">&#128506; Google Maps &#8212; 42 Silk Heritage Lane, Chennai</div></div>
+</div>
+<div class="contact-right reveal-el">
+<div class="glass-panel contact-form-panel">
+<h3>Send a <span class="gold-text">Message</span></h3>
+<p class="muted">Our team responds within 24 hours.</p>
+<form onsubmit="submitContact(event)">
+<div class="fg"><label>Your Name</label><input type="text" placeholder="Full name" required></div>
+<div class="fg"><label>Phone</label><input type="tel" placeholder="+91 XXXXX XXXXX" required></div>
+<div class="fg"><label>Email</label><input type="email" placeholder="your@email.com" required></div>
+<div class="fg"><label>Message</label><textarea placeholder="Tell us about your requirements..." required></textarea></div>
+<div class="form-btns">
+<button type="submit" class="btn btn-gold">Send Message</button>
+<a href="https://wa.me/919876543210" target="_blank" class="btn btn-outline wa-color">WhatsApp Inquiry</a>
+</div>
+<div class="form-btns">
+<a href="tel:+919876543210" class="btn btn-outline">Call Now</a>
+<button type="button" class="btn btn-outline" onclick="alert('Appointment request sent! We will contact you within 24 hours.')">Book Appointment</button>
+</div>
+</form>
+</div>
+</div>
+</div>
+</div></section>
+</div>
+
+<!-- FOOTER -->
+<footer id="mainFooter">
+<div class="container">
+<div class="footer-grid">
+<div class="f-brand"><h3>AURELIA COUTURE</h3><span class="f-tag">Luxury Fashion Boutique</span><p>Where elegance meets artistry. India's premier destination for bridal sarees, designer collections, and bespoke couture since 2018.</p></div>
+<div class="f-col"><h5>Navigate</h5><ul><li><a href="#" onclick="goTo('home');return false;">Home</a></li><li><a href="#" onclick="goTo('collections');return false;">Collections</a></li><li><a href="#" onclick="goTo('bridal');return false;">Bridal</a></li><li><a href="#" onclick="goTo('tryon');return false;">AI Try-On</a></li><li><a href="#" onclick="goTo('gallery');return false;">Gallery</a></li></ul></div>
+<div class="f-col"><h5>Collections</h5><ul><li><a href="#" onclick="goTo('bridal');return false;">Bridal Sarees</a></li><li><a href="#" onclick="goTo('collections');return false;">Silk Sarees</a></li><li><a href="#" onclick="goTo('collections');return false;">Designer Wear</a></li><li><a href="#" onclick="goTo('collections');return false;">Party Wear</a></li><li><a href="#" onclick="goTo('collections');return false;">Lehengas &amp; Gowns</a></li></ul></div>
+<div class="f-col"><h5>Reach Us</h5><ul><li><a href="tel:+919876543210">+91 98765 43210</a></li><li><a href="/cdn-cgi/l/email-protection#7f171a1313103f1e0a0d1a13161e1c100a0b0a0d1a511c1012"><span class="__cf_email__" data-cfemail="761e131a1a1936170304131a1f17151903020304135815191b">[email&#160;protected]</span></a></li><li><a href="https://wa.me/919876543210" target="_blank">WhatsApp</a></li><li><a href="https://instagram.com/aureliacouture" target="_blank">Instagram</a></li><li><a href="#" onclick="goTo('contact');return false;">Visit Boutique</a></li></ul></div>
+</div>
+<div class="f-bottom"><p>&copy; 2026 Aurelia Couture Boutique. All Rights Reserved. Crafted with devotion in Chennai, India.</p></div>
+</div>
+</footer>
+
+<!-- FLOATING WA -->
+<a href="https://wa.me/919876543210" target="_blank" class="wa-float" title="Chat on WhatsApp">
+<span class="wa-pulse"></span>
+<svg viewBox="0 0 32 32" width="28" height="28" fill="#fff"><path d="M16 3C8.82 3 3 8.82 3 16c0 2.29.6 4.5 1.74 6.45L3 29l6.75-1.73A12.9 12.9 0 0016 29c7.18 0 13-5.82 13-13S23.18 3 16 3zm7.15 18.34c-.3.84-1.74 1.6-2.4 1.7-.62.1-1.4.14-2.26-.14-.52-.17-1.19-.4-2.05-.78-3.6-1.6-5.95-5.24-6.13-5.49-.18-.25-1.47-1.96-1.47-3.74s.93-2.65 1.26-3.01c.33-.36.73-.45.97-.45h.7c.22 0 .53-.08.82.63.3.74 1.04 2.53 1.13 2.72.09.18.15.4.03.65-.12.25-.18.4-.36.62-.18.22-.38.48-.54.65-.18.18-.37.38-.16.75.21.37.94 1.55 2.02 2.51 1.38 1.23 2.55 1.61 2.92 1.79.37.18.58.15.8-.09.21-.25.92-1.07 1.16-1.44.25-.37.49-.3.82-.18.34.12 2.13 1 2.5 1.19.36.18.6.27.7.42.09.15.09.84-.21 1.65z"/></svg>
+</a>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="aurelia.js"></script>
+</body>
+</html>
